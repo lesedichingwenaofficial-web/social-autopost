@@ -4,8 +4,15 @@ set -e
 S=${SCRATCH:-/tmp/pgw}
 T=${TOOL_RESULTS:?set TOOL_RESULTS to the dir where Drive downloads are saved}
 slug=$1; W=$S/drive/$slug; mkdir -p $W
-python3 -I /home/user/social-autopost/scripts/drive_join.py "$2" $W/v.mp4 $T
+[ -s $W/v.mp4 ] || python3 -I /home/user/social-autopost/scripts/drive_join.py "$2" $W/v.mp4 $T
 cp "$3" $W/caption.txt
+# Instagram max 2200 chars: if over, drop hashtags from the end only (text stays unchanged)
+python3 -I - $W/caption.txt <<'PY'
+import sys,re;p=sys.argv[1];c=open(p).read().strip();n=len(c)
+while len(c)>2200 and re.search(r"\s#\w+$",c): c=re.sub(r"\s#\w+$","",c)
+if len(c)!=n: print(f"TRIMMED hashtags {n}->{len(c)} chars")
+open(p,"w").write(c)
+PY
 cd /home/user/social-autopost
 git pull -q --rebase origin main
 ls posts | grep -q -- "-parentsgodlywarehouse-$slug\$" && { echo "already scheduled"; exit 0; }
