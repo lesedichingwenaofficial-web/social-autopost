@@ -61,6 +61,11 @@ Check results: `status` / `result` / `last_error` in each `post.json` (the workf
   sha256, post with the caption from `<name>.txt` unchanged (it's already written), then move the .txt,
   .manifest.json and .mp4.parts folder to "PGW Reels/Posted" (1OqLS9NSiJgjbSO-JU_C_j6lpcGXGcU6L) with update_file
   (parentId). Only move them after the post shows `status: posted`.
+  **Standing order from the user (Dec 14): never wait to be asked.** Every complete reel that appears in To
+  Post is scheduled automatically in the next free daily slot (`scripts/next_slots.py`, 5/day at the times
+  above) with `--name <slug from the file name>`; a reel whose slug already exists in posts/ is not scheduled
+  again. A recurring check (scheduled task, hourly) does this; when its post shows `posted`, move its files.
+  Skip the old 2026-11-25_when-your-child-falls files (posted 25 Nov).
 - `parentsdispatchedinfo` -> @parentsdispatchedinfo (style: not yet defined - ask the user)
 - `infodispatchreal` -> @infodispatchreal (football page; Reels watermarked @infodispatch). NOT parentsdispatchedinfo.
 Each account has its own style; never reuse Formula Simple's look for the others.
