@@ -66,6 +66,8 @@ Check results: `status` / `result` / `last_error` in each `post.json` (the workf
   above) with `--name <slug from the file name>`; a reel whose slug already exists in posts/ is not scheduled
   again. A recurring check (scheduled task, hourly) does this; when its post shows `posted`, move its files.
   Skip the old 2026-11-25_when-your-child-falls files (posted 25 Nov).
+  Helpers: after downloading a reel's parts, `TOOL_RESULTS=<download dir> scripts/drive_schedule.sh <slug> <manifest> <caption>`
+  (verifies via scripts/drive_join.py, schedules the next free slot, pushes to main).
 - `parentsdispatchedinfo` -> @parentsdispatchedinfo (style: not yet defined - ask the user)
 - `infodispatchreal` -> @infodispatchreal (football page; Reels watermarked @infodispatch). NOT parentsdispatchedinfo.
 Each account has its own style; never reuse Formula Simple's look for the others.
